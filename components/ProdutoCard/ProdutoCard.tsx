@@ -17,9 +17,9 @@ export default function ProdutoCard({ produto, onAdd, onRemove }: Props) {
                 alt={produto.title}
                 className="w-full h-40 object-contain"
             />
+            
 
             <h2 className="font-bold">{produto.title}</h2>
-
             <p>{produto.price} €</p>
 
             <p>{produto.category}</p>
