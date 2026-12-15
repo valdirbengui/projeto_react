@@ -17,9 +17,9 @@ export default function ProdutoCard({ produto, onAdd, onRemove }: Props) {
                 alt={produto.title}
                 className="w-full h-40 object-contain"
             />
-            
 
             <h2 className="font-bold">{produto.title}</h2>
+
             <p>{produto.price} €</p>
 
             <p>{produto.category}</p>
@@ -33,6 +33,7 @@ export default function ProdutoCard({ produto, onAdd, onRemove }: Props) {
 
             {onAdd && (
                 <button
+                    type="button"
                     onClick={() => onAdd(produto)}
                     className="bg-green-600 text-white p-2 rounded"
                 >
@@ -42,6 +43,7 @@ export default function ProdutoCard({ produto, onAdd, onRemove }: Props) {
 
             {onRemove && (
                 <button
+                    type="button"
                     onClick={() => onRemove(produto.id)}
                     className="bg-red-500 text-white p-2 rounded"
                 >

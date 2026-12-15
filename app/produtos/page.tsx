@@ -23,8 +23,8 @@ export default function Produtos() {
     const [ordenacao, setOrdenacao] = useState('nome-asc')
     const [filteredData, setFilteredData] = useState<Product[]>([])
     const [cart, setCart] = useState<Product[]>([])
-
     const [cartCarregado, setCartCarregado] = useState(false)
+
     const [student, setStudent] = useState(false)
     const [coupon, setCoupon] = useState('')
     const [resultado, setResultado] = useState<unknown>(null)
@@ -80,18 +80,28 @@ export default function Produtos() {
 
     // Adicionar ao carrinho
     function adicionarCarrinho(produto: Product) {
-        if (!cart.some((item) => item.id === produto.id)) {
-            setCart([...cart, produto])
-        }
+        setCart((cartAtual) => {
+            if (cartAtual.some((item) => item.id === produto.id)) {
+                return cartAtual
+            }
+
+            return [...cartAtual, produto]
+        })
     }
 
     // Remover do carrinho
     function removerCarrinho(id: number) {
-        setCart(cart.filter((produto) => produto.id !== id))
+        setCart((cartAtual) =>
+            cartAtual.filter((produto) => produto.id !== id)
+        )
     }
 
     // Comprar produtos
     async function comprar() {
+        if (cart.length === 0) {
+            return
+        }
+
         setComprando(true)
         setErroCompra('')
         setResultado(null)
@@ -99,24 +109,24 @@ export default function Produtos() {
         try {
             const resposta = await fetch('/api/deisishop/buy', {
                 method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
                 body: JSON.stringify({
                     products: cart.map((produto) => produto.id),
                     name: '',
                     student: student,
                     coupon: coupon
-                }),
-                headers: {
-                    'Content-Type': 'application/json'
-                }
+                })
             })
 
             if (!resposta.ok) {
                 throw new Error(resposta.statusText)
             }
 
-            const resultado = await resposta.json()
+            const dados = await resposta.json()
 
-            setResultado(resultado)
+            setResultado(dados)
             setCart([])
             setCoupon('')
             setStudent(false)
@@ -225,6 +235,7 @@ export default function Produtos() {
                 />
 
                 <button
+                    type="button"
                     onClick={comprar}
                     disabled={cart.length === 0 || comprando}
                     className="bg-green-600 text-white p-2 rounded disabled:bg-gray-400"
@@ -239,6 +250,7 @@ export default function Produtos() {
                 {resultado !== null && (
                     <div className="border rounded p-3">
                         <h3 className="font-bold">Resultado da compra</h3>
+
                         <pre className="whitespace-pre-wrap">
                             {JSON.stringify(resultado, null, 2)}
                         </pre>
