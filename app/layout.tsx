@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
+import Relogio from "@/components/Relogio/Relogio";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,6 +29,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <nav className="flex gap-4">
             <Link href="/">Intro</Link>
             <Link href="/sobre">Sobre</Link>
+            <Link href="/caracteristicas">caracteristicas</Link>
+            <Link href="/tecnologias">tecnologias</Link>
+            <Link href="/contador">contador</Link>
+            <Link href="/input">input</Link>
+            <Link href="/produtos">produto</Link>
+
           </nav>
         </header>
         
@@ -36,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         
         <footer>DIW</footer>
+        <Relogio />
 
       </body>
     </html>
