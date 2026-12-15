@@ -1,5 +1,5 @@
 
-import Contador from '@/components/contador/contador'
+import ContadorPersonalizado from '@/components/contador/contador'
 
 
 export default function Contadorpage() {
@@ -8,7 +8,7 @@ export default function Contadorpage() {
   return (
     <>
     
-      <Contador/>
+      <ContadorPersonalizado title="Contador geral" />
     </>
   )
 }

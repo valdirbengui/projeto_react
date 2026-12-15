@@ -1,6 +1,7 @@
 
 'use client'
 
+import { Suspense } from 'react'
 import { useParams } from 'next/navigation'
 import useSWR from 'swr'
 import Link from 'next/link'
@@ -17,9 +18,9 @@ async function fetcher(url: string) {
     return resposta.json()
 }
 
-export default function PaginaProduto() {
+function DetalhesProduto() {
     const params = useParams()
-    const id = params.id
+    const id = params.id as string
 
     const url = `https://deisishop.pw.deisi.ulusofona.pt/products/${id}`
 
@@ -39,7 +40,6 @@ export default function PaginaProduto() {
 
     return (
         <div className="flex flex-col gap-5">
-
             <ProdutoDetalhe produto={data} />
 
             <Link
@@ -48,7 +48,14 @@ export default function PaginaProduto() {
             >
                 Voltar aos produtos
             </Link>
-
         </div>
+    )
+}
+
+export default function PaginaProduto() {
+    return (
+        <Suspense fallback={<p>A carregar página...</p>}>
+            <DetalhesProduto />
+        </Suspense>
     )
 }
